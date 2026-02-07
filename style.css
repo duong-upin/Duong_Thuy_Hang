@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+body {
+    background-color: #080808; /* Đen sâu hơn */
+    color: #00ff41;
+    font-family: 'VT323', monospace;
+    margin: 0;
+    padding: 20px;
+    height: 100vh;
+    overflow: hidden;
+    font-size: 18px; /* Chữ nhỏ lại một chút để hiện nhiều hơn */
+}
+
+/* Thêm hiệu ứng quét màn hình CRT cũ */
+body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+.terminal {
+    width: 100%;        /* Chiếm toàn bộ chiều ngang */
+    max-width: none;    /* Hủy bỏ giới hạn tối đa cũ */
+    margin: 0;          /* Bỏ căn lề tự động */
+    padding: 20px;      /* Cách mép màn hình một chút cho đẹp */
+    box-sizing: border-box; /* Đảm bảo padding không làm vỡ giao diện */
+    white-space: pre-wrap;
+    position: relative;
+    z-index: 3;
+}
+
+#console p {
+    margin: 5px 0;
+    line-height: 1.2;
+    text-shadow: 0 0 5px #00ff41;
+}
+
+/* Class cho chữ màu đỏ báo lỗi */
+.error-text {
+    color: #ff3333 !important;
+    text-shadow: 0 0 8px #ff0000 !important;
+    font-weight: bold;
+}
+
+/* Class cho các khối dữ liệu chạy nhanh */
+.data-dump {
+    color: #005f08;
+    font-size: 12px;
+    line-height: 1.1;
+    opacity: 0.9;
+    font-family: 'Courier New', monospace;
+    word-wrap: break-word; /* Quan trọng: Cho phép xuống dòng */
+    overflow-wrap: break-word;
+}
+
+.cursor {
+    display: inline-block;
+    background-color: #00ff41;
+    width: 10px;
+    height: 18px;
+    animation: blink 1s infinite;
+    vertical-align: text-bottom;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Hiệu ứng màn hình bị hack giật cục */
+.glitch-active {
+    animation: glitch-skew 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+@keyframes glitch-skew {
+    0% { transform: translate(0); }
+    20% { transform: translate(-5px, 5px); color: #ff3333; }
+    40% { transform: translate(-5px, -5px); }
+    60% { transform: translate(5px, 5px); color: #00ff41;}
+    80% { transform: translate(5px, -5px); }
+    100% { transform: translate(0); }
+}
+
+.cake-art {
+    color: #ff0055;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff0055;
+    margin-top: 30px;
+    font-size: 22px;
+}
+
+/* --- Overlay kích hoạt toàn màn hình --- */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000; /* Đen tuyệt đối */
+    z-index: 9999; /* Luôn nằm trên cùng */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer; /* Con trỏ tay chỉ vào */
+}
+
+.start-msg {
+    color: #00ff41;
+    font-size: 24px;
+    text-align: center;
+    border: 1px solid #00ff41;
+    padding: 20px;
+    box-shadow: 0 0 15px #00ff41;
+    background: rgba(0, 20, 0, 0.9);
+}
+
+.blink {
+    animation: blink 1s infinite;
+}
